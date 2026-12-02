@@ -20,6 +20,8 @@ final class OrderPending extends OrderCommonEvent {
 	private const QUEUE_GROUP_NAME = 'shopmagic-automation-internal';
 	/** @var string */
 	private const STATUS_TO_CHECK = 'pending';
+	/** @var string */
+	private const PENDING_STATUS_HOOK_META = '_shopmagic_pending_status_hook_fired';
 
 	/** @var Queue */
 	private static $queue_client;
@@ -42,13 +44,29 @@ final class OrderPending extends OrderCommonEvent {
 	public static function initialize_pending_on_created_check( Queue $queue ): void {
 		self::$queue_client = $queue;
 
+		// A pending status hook supersedes the deferred check for order creation.
+		add_action(
+			'woocommerce_order_status_pending',
+			static function ( int $order_id, \WC_Order $order ): void {
+				if ( ! $order->get_meta( self::PENDING_STATUS_HOOK_META ) ) {
+					$order->update_meta_data( self::PENDING_STATUS_HOOK_META, 'yes' );
+					$order->save_meta_data();
+				}
+			},
+			9,
+			2
+		);
+
 		// and if status was not changed during checkout run event.
 		add_action(
 			self::DEFERRED_CHECK_QUEUE_HOOK,
 			static function ( $order_id, $status_to_check ): void {
 				$run_event = static function () use ( $order_id, $status_to_check ): void {
 					$order = wc_get_order( $order_id );
-					if ( $status_to_check === $order->get_status() ) {
+					if ( $order instanceof \WC_Order
+						&& $status_to_check === $order->get_status()
+						&& ! $order->get_meta( self::PENDING_STATUS_HOOK_META )
+					) {
 						do_action( self::DEFERRED_RUN_HOOK, $order_id, $order );
 					}
 				};
