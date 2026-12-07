@@ -1,5 +1,9 @@
 # ShopMagic Changelog
 
+## [4.9.8] - 2026-12-07 
+### Added
+- Support for WooCommerce 11.4
+
 ## [4.9.7] - 2026-12-01
 ### Fixed
 - When using block checkout, automation targeting pending order no longer fires twice.

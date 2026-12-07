@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpdesk/shopmagic-for-woocommerce',
-        'pretty_version' => '4.9.7',
-        'version' => '4.9.7.0',
-        'reference' => '2e4cf870719984f3ff355c478dc8656e9db20d51',
+        'pretty_version' => '4.9.8',
+        'version' => '4.9.8.0',
+        'reference' => 'fc321100220169096472339a75be4d14f05bb22c',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -29,9 +29,9 @@
             'dev_requirement' => false,
         ),
         'wpdesk/shopmagic-for-woocommerce' => array(
-            'pretty_version' => '4.9.7',
-            'version' => '4.9.7.0',
-            'reference' => '2e4cf870719984f3ff355c478dc8656e9db20d51',
+            'pretty_version' => '4.9.8',
+            'version' => '4.9.8.0',
+            'reference' => 'fc321100220169096472339a75be4d14f05bb22c',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
